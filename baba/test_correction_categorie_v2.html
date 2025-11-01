@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Correction Bug Modifier Catégorie</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success {
+            color: #10B981;
+            background-color: #ECFDF5;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #10B981;
+        }
+        .error {
+            color: #EF4444;
+            background-color: #FEF2F2;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #EF4444;
+        }
+        .warning {
+            color: #F59E0B;
+            background-color: #FFFBEB;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 4px solid #F59E0B;
+        }
+        .code {
+            background: #F3F4F6;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+        .step {
+            margin: 15px 0;
+            padding: 15px;
+            background: #F9FAFB;
+            border-radius: 6px;
+        }
+        .step h4 {
+            margin-top: 0;
+            color: #374151;
+        }
+        button {
+            background: #3B82F6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #2563EB;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 Correction - Bug "Modifier Catégorie" dans l'onglet Achats</h1>
+    
+    <div class="test-section">
+        <h2>✅ Problème Résolu</h2>
+        <p><strong>Issue:</strong> Le bouton "Modifier Catégorie" ouvrait le modal mais les données ne se chargeaient pas, affichant "Erreur lors du chargement des données" et des champs "undefined".</p>
+        
+        <div class="success">
+            <strong>✅ CORRECTIONS EFFECTUÉES:</strong>
+            <ul>
+                <li><strong>Conflit de fonctions résolu</strong> - Supprimé l'export erroné de <code>openCategoryModal</code> dans purchases-index.js</li>
+                <li><strong>Appel correct forcé</strong> - editCategory() appelle maintenant explicitement window.openCategoryModal()</li>
+                <li><strong>API unifiée</strong> - openCategoryModal() делегиue à la version qui utilise apiCall()</li>
+                <li><strong>Export global ajouté</strong> - loadCategoryData() exportée globalement depuis purchases-modal.js</li>
+                <li><strong>Notifications fonctionnelles</strong> - showNotification() exportée globalement</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>🧪 Test de Validation</h2>
+        
+        <div class="step">
+            <h4>Étape 1: Ouvrir l'application</h4>
+            <p>Chargez l'application KOKO dans votre navigateur.</p>
+        </div>
+
+        <div class="step">
+            <h4>Étape 2: Naviguer vers l'onglet Achats</h4>
+            <p>Cliquez sur l'onglet "Achats" dans la navigation.</p>
+        </div>
+
+        <div class="step">
+            <h4>Étape 3: Tester la modification d'une catégorie</h4>
+            <p>Dans la section "Gestion des Catégories" :</p>
+            <ol>
+                <li>Repérez une catégorie existante dans la liste</li>
+                <li>Cliquez sur le bouton <strong>"Modifier"</strong> (icône de crayon bleu)</li>
+                <li>Vérifiez que le modal s'ouvre</li>
+                <li><strong>Vérifiez que TOUS les champs se remplissent automatiquement :</strong>
+                    <ul>
+                        <li>✅ Code de catégorie</li>
+                        <li>✅ Nom de catégorie</li>
+                        <li>✅ Description</li>
+                        <li>✅ Couleur</li>
+                        <li>✅ Ordre d'affichage</li>
+                    </ul>
+                </li>
+                <li>Vérifiez qu'aucun message d'erreur n'apparaît</li>
+                <li>Vérifiez qu'aucun champ n'affiche "undefined"</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h4>Étape 4: Tester la sauvegarde</h4>
+            <p>Après avoir modifié les données dans le modal :</p>
+            <ol>
+                <li>Modifiez un champ (par exemple, le nom)</li>
+                <li>Cliquez sur "Enregistrer" ou "Sauvegarder"</li>
+                <li>Vérifiez que les modifications sont sauvegardées</li>
+                <li>Vérifiez que la catégorie apparaît mise à jour dans la liste</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h4>Étape 5: Console de diagnostic (optionnel)</h4>
+            <p>Pour des diagnostics avancés :</p>
+            <div class="code">
+                // Dans la console du navigateur (F12)
+                console.log('🔍 Test - Fonction loadCategoryData disponible:', typeof window.loadCategoryData);
+                console.log('🔍 Test - Fonction openCategoryModal disponible:', typeof window.openCategoryModal);
+                console.log('🔍 Test - Fonction apiCall disponible:', typeof apiCall);
+            </div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Fichiers Modifiés</h2>
+        <div class="code">
+            <strong>js/purchases/purchases-index.js:</strong>
+            ✅ Supprimé: window.openCategoryModal = openCategoryModal; (ligne 34)
+            ✅ Corrigé: editCategory() appelle maintenant window.openCategoryModal()
+            
+            <strong>js/main.js:</strong>
+            ✅ Corrigé: openCategoryModal() делегиue à window.loadCategoryData()
+            ✅ Ajouté: window.showNotification = showNotification
+            
+            <strong>js/purchases/purchases-modal.js:</strong>
+            ✅ Ajouté: window.loadCategoryData = loadCategoryData (export global)
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>⚡ Résultat Attendu</h2>
+        <div class="success">
+            <strong>✅ SUCCÈS:</strong> 
+            <ul>
+                <li>Le modal "Modifier Catégorie" s'ouvre</li>
+                <li>Tous les champs se remplissent automatiquement avec les données existantes</li>
+                <li>Aucun message d'erreur n'apparaît</li>
+                <li>Aucun champ n'affiche "undefined"</li>
+                <li>La sauvegarde fonctionne correctement</li>
+                <li>L'ajout de nouvelles catégories continue de fonctionner</li>
+            </ul>
+        </div>
+        
+        <div class="error">
+            <strong>❌ ÉCHEC:</strong>
+            <ul>
+                <li>Les champs restent vides</li>
+                <li>Message "Erreur lors du chargement des données"</li>
+                <li>Champs affichent "undefined"</li>
+                <li>Message "Erreur HTTP 400: ID de la catégorie requis"</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <button onclick="location.reload()">🔄 Recharger cette page</button>
+        <button onclick="window.location.href='./index.php'">🏠 Retour à l'application</button>
+    </div>
+
+    <div class="test-section">
+        <h2>📝 Notes Techniques</h2>
+        <div class="warning">
+            <strong>⚠️ Architecture:</strong>
+            <ul>
+                <li>La fonction <code>loadCategoryData()</code> utilise maintenant <code>apiCall()</code> au lieu de <code>fetch()</code></li>
+                <li>Tous les 6 champs sont remplis: id, code, nom, description, couleur, ordre_affichage</li>
+                <li>Gestion d'erreur avec notifications utilisateur</li>
+                <li>Fonction disponible globalement via window.loadCategoryData</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

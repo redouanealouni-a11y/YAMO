@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Test de Correction - Gestion des Catégories</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+        
+        .test-section h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .test-section h3 i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+        
+        .step {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .warning {
+            color: #f39c12;
+            font-weight: bold;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status.pending {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .status.success {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .status.error {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .checklist li:before {
+            content: "☐";
+            margin-right: 10px;
+            color: #bdc3c7;
+            font-size: 1.2em;
+        }
+        
+        .console-test {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+        
+        .console-test .command {
+            color: #4ec9b0;
+        }
+        
+        .console-test .output {
+            color: #ce9178;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test de Correction - Gestion des Catégories</h1>
+        <p class="subtitle">Guide de validation des corrections appliquées</p>
+        
+        <!-- Test Console -->
+        <div class="test-section">
+            <h3><i class="fas fa-terminal"></i> Test Console - Vérification des Exports</h3>
+            <p>Ouvrez la console du navigateur (F12) et tapez ces commandes :</p>
+            
+            <div class="console-test">
+                <div><span class="command">console.log(typeof window.apiCall);</span> <span class="status success">attend : "function"</span></div>
+                <div><span class="command">console.log(typeof window.loadCategoryData);</span> <span class="status success">attend : "function"</span></div>
+                <div><span class="command">console.log(typeof window.saveCategory);</span> <span class="status success">attend : "function"</span></div>
+                <div><span class="command">console.log(typeof window.openCategoryModal);</span> <span class="status success">attend : "function"</span></div>
+            </div>
+            
+            <ul class="checklist">
+                <li>Tous les exports sont définis globalement</li>
+                <li>Aucune erreur "undefined" dans la console</li>
+            </ul>
+        </div>
+
+        <!-- Test 1: Modification -->
+        <div class="test-section">
+            <h3><i class="fas fa-edit"></i> Test 1: Modification d'une Catégorie <span class="status pending">À tester</span></h3>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Ouvrir l'application KOKO</strong>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Aller dans l'onglet "Achats"</strong>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Localiser la section "Gestion des Catégories"</strong>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">4</span>
+                <strong>Cliquer sur le bouton "Modifier" (icône crayon) d'une catégorie existante</strong>
+                <ul style="margin-top: 8px; margin-left: 20px;">
+                    <li>✅ Le modal s'ouvre</li>
+                    <li>✅ <span class="success">AUCUN message d'erreur "Erreur lors du chargement des données"</span></li>
+                    <li>✅ <span class="success">TOUS les champs sont remplis (Code, Nom, Description, Couleur, Ordre)</span></li>
+                    <li>✅ <span class="success">AUCUN champ ne显示 "undefined"</span></li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">5</span>
+                <strong>Modifier un champ (par exemple le nom)</strong>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">6</span>
+                <strong>Cliquer sur "Enregistrer"</strong>
+                <ul style="margin-top: 8px; margin-left: 20px;">
+                    <li>✅ <span class="success">Message de succès affiché</span></li>
+                    <li>✅ <span class="success">AUCUN message "ID de la catégorie requis"</span></li>
+                    <li>✅ Le modal se ferme</li>
+                    <li>✅ La catégorie mise à jour apparaît dans la liste</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Test 2: Ajout -->
+        <div class="test-section">
+            <h3><i class="fas fa-plus"></i> Test 2: Ajout d'une Nouvelle Catégorie <span class="status pending">À tester</span></h3>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Cliquer sur le bouton "Nouvelle Catégorie"</strong>
+                <ul style="margin-top: 8px; margin-left: 20px;">
+                    <li>✅ Le modal s'ouvre</li>
+                    <li>✅ <span class="success">Titre "Nouvelle Catégorie" affiché</span></li>
+                    <li>✅ Tous les champs sont vides et prêts pour la saisie</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Remplir les champs obligatoires :</strong>
+                <ul style="margin-top: 8px; margin-left: 20px;">
+                    <li>Code (ex: "TEST")</li>
+                    <li>Nom (ex: "Catégorie Test")</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Cliquer sur "Enregistrer"</strong>
+                <ul style="margin-top: 8px; margin-left: 20px;">
+                    <li>✅ <span class="success">Message "Catégorie créée avec succès !" affiché</span></li>
+                    <li>✅ <span class="success">AUCUN message d'erreur "ID de la catégorie requis"</span></li>
+                    <li>✅ <span class="success">L'API reçoit uniquement les données (POST sans ID)</span></li>
+                    <li>✅ Le modal se ferme</li>
+                    <li>✅ La nouvelle catégorie apparaît dans la liste</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Vérifications Console -->
+        <div class="test-section">
+            <h3><i class="fas fa-bug"></i> Vérifications Console (F12)</h3>
+            
+            <p>Durante les tests, surveillez la console pour ces logs :</p>
+            
+            <div class="code-block">
+✅ "📦 Données à envoyer: {code: '...', nom: '...', ...}" (AJOUT - sans ID)
+✅ "📦 Données à envoyer: {code: '...', nom: '...', id: '...', ...}" (MODIFICATION - avec ID)
+
+❌ "Erreur lors du chargement des données" (doit ne PLUS apparaître)
+❌ "ID de la catégorie requis" (doit ne PLUS apparaître pour l'ajout)
+            </div>
+        </div>
+
+        <!-- Résultat Final -->
+        <div class="test-section" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border: none; color: white;">
+            <h3 style="color: white;"><i class="fas fa-check-circle"></i> Résultats Attendus</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h4 style="color: white; margin-top: 0;">Modification ✅</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✓ Modal avec données pré-remplies</li>
+                        <li>✓ Aucun "undefined"</li>
+                        <li>✓ Sauvegarde réussie</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 style="color: white; margin-top: 0;">Ajout ✅</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li>✓ Modal vide</li>
+                        <li>✓ Aucun "ID requis"</li>
+                        <li>✓ Création réussie</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+            <p style="margin: 0; color: #6c757d;">
+                <i class="fas fa-info-circle"></i>
+                <strong>Si tous les tests passent :</strong> Les corrections sont <span class="success">✅ VALIDÉES</span>
+            </p>
+            <p style="margin: 10px 0 0 0; color: #6c757d;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>En cas de problème :</strong> Signalez l'erreur avec les détails de la console
+            </p>
+        </div>
+    </div>
+</body>
+</html>

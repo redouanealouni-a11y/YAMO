@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐛 Debug - Erreurs Catégories KOKO</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+        
+        .test-section.error {
+            border-left-color: #e74c3c;
+            background: #ffebee;
+        }
+        
+        .test-section.success {
+            border-left-color: #27ae60;
+            background: #e8f5e8;
+        }
+        
+        .test-section h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .test-section h3 i {
+            margin-right: 10px;
+        }
+        
+        .debug-command {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .debug-command .comment {
+            color: #6a9955;
+        }
+        
+        .debug-command .keyword {
+            color: #569cd6;
+        }
+        
+        .debug-command .string {
+            color: #ce9178;
+        }
+        
+        .debug-command .function {
+            color: #dcdcaa;
+        }
+        
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ffcdd2;
+            margin: 10px 0;
+        }
+        
+        .success-message {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #c8e6c9;
+            margin: 10px 0;
+        }
+        
+        .step {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐛 Debug - Erreurs Catégories KOKO</h1>
+        <p class="subtitle">Analyse et correction des erreurs HTTP 500</p>
+        
+        <!-- Problème identifié -->
+        <div class="test-section error">
+            <h3><i class="fas fa-exclamation-triangle"></i> Problème Identifié</h3>
+            <div class="error-message">
+                <strong>Erreur HTTP 500:</strong> "Erreur serveur interne"<br>
+                <strong>Cause:</strong> L'API PHP ne récupérait pas correctement l'ID depuis l'URL pour les requêtes PUT
+            </div>
+        </div>
+
+        <!-- Corrections appliquées -->
+        <div class="test-section success">
+            <h3><i class="fas fa-check-circle"></i> Corrections Appliquées</h3>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Correction API PHP (categories.php ligne ~150)</strong>
+                <div class="debug-command">
+<span class="comment">// AVANT:</span>
+<span class="keyword">if</span> (empty($data[<span class="string">'id'</span>])) {
+    handleError(<span class="string">'ID de la catégorie requis'</span>, 400);
+}
+$categoryId = $data[<span class="string">'id'</span>];
+
+<span class="comment">// APRÈS:</span>
+<span class="keyword">$categoryId</span> = $_GET[<span class="string">'id'</span>] ?? $data[<span class="string">'id'</span>] ?? <span class="keyword">null</span>;
+
+<span class="keyword">if</span> (empty($categoryId)) {
+    handleError(<span class="string">'ID de la catégorie requis'</span>, 400);
+}
+                </div>
+                <p><strong>✅ RÉSULTAT:</strong> L'ID est maintenant récupéré depuis l'URL (comme pour GET) ou depuis le body</p>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Suppression du conflit de fonctions (purchases-modal.js)</strong>
+                <div class="debug-command">
+<span class="comment">// SUPPRIMÉ: function loadCategoryData() en conflit</span>
+<span class="comment">// MAINENU: Utilise uniquement window.loadCategoryData depuis main.js</span>
+                </div>
+                <p><strong>✅ RÉSULTAT:</strong> Plus de conflit entre les fichiers JS</p>
+            </div>
+        </div>
+
+        <!-- Tests de validation -->
+        <div class="test-section">
+            <h3><i class="fas fa-vial"></i> Tests de Validation</h3>
+            
+            <div class="step">
+                <span class="step-number">1</span>
+                <strong>Test Console - Vérification des exports</strong>
+                <p>Ouvrez F12 et tapez dans la console :</p>
+                <div class="debug-command">
+<span class="function">console</span>.<span class="keyword">log</span>(<span class="string">'API disponible:'</span>, <span class="keyword">typeof</span> <span class="function">window</span>.apiCall);
+<span class="function">console</span>.<span class="keyword">log</span>(<span class="string">'loadCategoryData disponible:'</span>, <span class="keyword">typeof</span> <span class="function">window</span>.loadCategoryData);
+<span class="function">console</span>.<span class="keyword">log</span>(<span class="string">'saveCategory disponible:'</span>, <span class="keyword">typeof</span> <span class="function">window</span>.saveCategory);
+                </div>
+                <div class="success-message">
+                    <strong>✅ ATTENDU:</strong> "function" pour tous
+                </div>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">2</span>
+                <strong>Test de l'application</strong>
+                <p>1. Aller dans l'onglet "Achats" > "Gestion des Catégories"</p>
+                <p>2. Cliquer "Modifier" sur une catégorie existante</p>
+                <div class="success-message">
+                    <strong>✅ ATTENDU:</strong>
+                    <ul>
+                        <li>Modal s'ouvre avec tous les champs pré-remplis</li>
+                        <li>Aucun message "Erreur lors du chargement des données"</li>
+                        <li>Aucun "undefined" dans les champs</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="step">
+                <span class="step-number">3</span>
+                <strong>Test de sauvegarde</strong>
+                <p>Après modification, cliquer "Enregistrer"</p>
+                <div class="success-message">
+                    <strong>✅ ATTENDU:</strong>
+                    <ul>
+                        <li>Aucun message "Erreur HTTP 500"</li>
+                        <li>Message "Catégorie modifiée avec succès"</li>
+                        <li>Modal se ferme et liste se met à jour</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vérifications réseau -->
+        <div class="test-section">
+            <h3><i class="fas fa-network-wired"></i> Vérifications Réseau (F12)</h3>
+            <p>Durante les tests, surveillez l'onglet Network (Réseau) dans F12 :</p>
+            
+            <div class="debug-command">
+<span class="comment">// REQUÊTE DE CHARGEMENT (GET):</span>
+GET /api/categories.php?id=<span class="string">{ID}</span>
+
+<span class="comment">// RÉPONSE ATTENDUE:</span>
+{
+  <span class="string">"success"</span>: <span class="keyword">true</span>,
+  <span class="string">"data"</span>: {
+    <span class="string">"id"</span>: <span class="string">"{ID}"</span>,
+    <span class="string">"code"</span>: <span class="string">"FOURNITURE"</span>,
+    <span class="string">"nom"</span>: <span class="string">"Fournitures"</span>,
+    ...
+  }
+}
+
+<span class="comment">// REQUÊTE DE SAUVEGARDE (PUT):</span>
+PUT /api/categories.php?id=<span class="string">{ID}</span>
+
+<span class="comment">// RÉPONSE ATTENDUE:</span>
+{
+  <span class="string">"success"</span>: <span class="keyword">true</span>,
+  <span class="string">"message"</span>: <span class="string">"Catégorie modifiée avec succès"</span>
+}
+            </div>
+        </div>
+
+        <!-- Log des erreurs -->
+        <div class="test-section">
+            <h3><i class="fas fa-bug"></i> Log des Erreurs Résolues</h3>
+            
+            <div class="error-message">
+                <strong>❌ ERREUR 1:</strong> "Erreur lors du chargement des données"<br>
+                <strong>🔧 CAUSE:</strong> apiCall non exportée globalement + conflit de fonctions<br>
+                <strong>✅ CORRIGÉ:</strong> Export global dans main.js + suppression conflit
+            </div>
+            
+            <div class="error-message">
+                <strong>❌ ERREUR 2:</strong> "ID de la catégorie requis"<br>
+                <strong>🔧 CAUSE:</strong> ID non différencié entre ajout/modification<br>
+                <strong>✅ CORRIGÉ:</strong> Logique de différenciation dans saveCategoryWithData
+            </div>
+            
+            <div class="error-message">
+                <strong>❌ ERREUR 3:</strong> "Erreur HTTP 500: Erreur serveur interne"<br>
+                <strong>🔧 CAUSE:</strong> ID non récupéré depuis l'URL dans categories.php<br>
+                <strong>✅ CORRIGÉ:</strong> Récupération ID depuis $_GET['id'] pour PUT
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+            <p style="margin: 0; color: #6c757d;">
+                <i class="fas fa-info-circle"></i>
+                <strong>Si tous les tests passent :</strong> Le système est <span class="success-message" style="display: inline;">✅ FONCTIONNEL</span>
+            </p>
+            <p style="margin: 10px 0 0 0; color: #6c757d;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>En cas de problème persistant :</strong> Vérifiez les logs serveur PHP
+            </p>
+        </div>
+    </div>
+</body>
+</html>

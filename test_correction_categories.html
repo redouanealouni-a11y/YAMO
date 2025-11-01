@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Correction Catégories - Application Baba</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .test-section {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .test-success {
+            background-color: #d1fae5;
+            border-color: #10b981;
+        }
+        .test-error {
+            background-color: #fecaca;
+            border-color: #ef4444;
+        }
+        .test-info {
+            background-color: #dbeafe;
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">🔧 Test Correction Catégories</h1>
+            <p class="text-gray-600">Validation des corrections apportées au problème "Invalid text representation"</p>
+        </div>
+
+        <!-- Configuration API -->
+        <div class="test-section test-info">
+            <h2 class="text-xl font-semibold mb-4">🌐 Configuration API</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Base URL API</label>
+                    <input type="text" id="apiBase" value="http://localhost:8080/api" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="flex items-end">
+                    <button onclick="testAPIConnection()" 
+                            class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                        Tester Connexion API
+                    </button>
+                </div>
+            </div>
+            <div id="apiResult" class="mt-4 p-3 rounded hidden"></div>
+        </div>
+
+        <!-- Test 1: Chargement Catégorie Valide -->
+        <div class="test-section">
+            <h2 class="text-xl font-semibold mb-4">📥 Test 1: Chargement Catégorie avec ID Valide</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">ID Catégorie</label>
+                    <input type="number" id="testId" value="1" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="flex items-end">
+                    <button onclick="testLoadCategory()" 
+                            class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">
+                        Tester Chargement
+                    </button>
+                </div>
+                <div class="flex items-end">
+                    <button onclick="testLoadCategoryInvalid()" 
+                            class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">
+                        Tester ID Invalide
+                    </button>
+                </div>
+            </div>
+            <div id="loadResult" class="mt-4 p-3 rounded hidden"></div>
+        </div>
+
+        <!-- Test 2: Ajout Catégorie -->
+        <div class="test-section">
+            <h2 class="text-xl font-semibold mb-4">➕ Test 2: Ajout Nouvelle Catégorie</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Code</label>
+                    <input type="text" id="newCode" value="TEST" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nom</label>
+                    <input type="text" id="newName" value="Catégorie Test" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                    <textarea id="newDescription" 
+                              class="w-full px-3 py-2 border border-gray-300 rounded-md">Catégorie de test</textarea>
+                </div>
+                <div class="md:col-span-2">
+                    <button onclick="testAddCategory()" 
+                            class="bg-green-600 text-white px-6 py-2 rounded-md hover:bg-green-700">
+                        Tester Ajout
+                    </button>
+                </div>
+            </div>
+            <div id="addResult" class="mt-4 p-3 rounded hidden"></div>
+        </div>
+
+        <!-- Test 3: Modification Catégorie -->
+        <div class="test-section">
+            <h2 class="text-xl font-semibold mb-4">✏️ Test 3: Modification Catégorie</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">ID à Modifier</label>
+                    <input type="number" id="editId" value="1" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nouveau Code</label>
+                    <input type="text" id="editCode" value="TEST_EDIT" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nouveau Nom</label>
+                    <input type="text" id="editName" value="Catégorie Test Modifiée" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="flex items-end">
+                    <button onclick="testEditCategory()" 
+                            class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                        Tester Modification
+                    </button>
+                </div>
+            </div>
+            <div id="editResult" class="mt-4 p-3 rounded hidden"></div>
+        </div>
+
+        <!-- Test 4: Validation ID Invalide -->
+        <div class="test-section test-error">
+            <h2 class="text-xl font-semibold mb-4">🚫 Test 4: Validation ID Invalide</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">ID Test</label>
+                    <input type="text" id="invalidId" value="undefined" 
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                </div>
+                <div class="flex items-end">
+                    <button onclick="testInvalidId()" 
+                            class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700">
+                        Tester ID Invalide
+                    </button>
+                </div>
+            </div>
+            <div id="invalidResult" class="mt-4 p-3 rounded hidden"></div>
+        </div>
+
+        <!-- Résumé Tests -->
+        <div class="test-section test-info">
+            <h2 class="text-xl font-semibold mb-4">📊 Résumé des Tests</h2>
+            <div id="testSummary" class="space-y-2">
+                <div class="text-sm text-gray-600">Aucun test exécuté pour le moment.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let apiBase = 'http://localhost:8080/api';
+        let testResults = [];
+
+        function updateApiBase() {
+            apiBase = document.getElementById('apiBase').value.trim();
+        }
+
+        function showResult(elementId, message, success = true) {
+            const element = document.getElementById(elementId);
+            element.className = `mt-4 p-3 rounded ${success ? 'bg-green-100 text-green-800 border border-green-200' : 'bg-red-100 text-red-800 border border-red-200'}`;
+            element.textContent = message;
+            element.classList.remove('hidden');
+        }
+
+        function addTestResult(test, success, message) {
+            testResults.push({ test, success, message, timestamp: new Date() });
+            updateTestSummary();
+        }
+
+        function updateTestSummary() {
+            const summary = document.getElementById('testSummary');
+            if (testResults.length === 0) {
+                summary.innerHTML = '<div class="text-sm text-gray-600">Aucun test exécuté pour le moment.</div>';
+                return;
+            }
+
+            const successCount = testResults.filter(t => t.success).length;
+            const totalCount = testResults.length;
+
+            summary.innerHTML = `
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="bg-blue-100 p-3 rounded">
+                        <div class="text-lg font-semibold">${totalCount}</div>
+                        <div class="text-sm">Tests Total</div>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded">
+                        <div class="text-lg font-semibold">${successCount}</div>
+                        <div class="text-sm">Réussis</div>
+                    </div>
+                    <div class="bg-red-100 p-3 rounded">
+                        <div class="text-lg font-semibold">${totalCount - successCount}</div>
+                        <div class="text-sm">Échoués</div>
+                    </div>
+                </div>
+                <div class="mt-4 space-y-2">
+                    ${testResults.map((t, i) => `
+                        <div class="flex justify-between items-center p-2 rounded ${t.success ? 'bg-green-50' : 'bg-red-50'}">
+                            <span class="text-sm font-medium">${t.test}</span>
+                            <span class="text-xs text-gray-500">${t.timestamp.toLocaleTimeString()}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        async function testAPIConnection() {
+            updateApiBase();
+            const resultElement = 'apiResult';
+            
+            try {
+                const response = await fetch(`${apiBase}/settings.php`);
+                const success = response.ok;
+                const message = success ? `✅ API accessible - Status: ${response.status}` : `❌ API non accessible - Status: ${response.status}`;
+                showResult(resultElement, message, success);
+                addTestResult('Connexion API', success, message);
+            } catch (error) {
+                const message = `❌ Erreur de connexion: ${error.message}`;
+                showResult(resultElement, message, false);
+                addTestResult('Connexion API', false, message);
+            }
+        }
+
+        async function testLoadCategory() {
+            updateApiBase();
+            const id = document.getElementById('testId').value;
+            const resultElement = 'loadResult';
+            
+            try {
+                console.log('🧪 Test chargement catégorie ID:', id);
+                const response = await fetch(`${apiBase}/categories.php?id=${id}`);
+                const data = await response.json();
+                const success = response.ok && data.success;
+                const message = success ? 
+                    `✅ Catégorie chargée: ${data.data.nom} (${data.data.code})` : 
+                    `❌ Erreur chargement: ${data.message || 'Erreur inconnue'}`;
+                showResult(resultElement, message, success);
+                addTestResult('Chargement Catégorie', success, message);
+            } catch (error) {
+                const message = `❌ Erreur: ${error.message}`;
+                showResult(resultElement, message, false);
+                addTestResult('Chargement Catégorie', false, message);
+            }
+        }
+
+        async function testLoadCategoryInvalid() {
+            updateApiBase();
+            const id = 'undefined';
+            const resultElement = 'loadResult';
+            
+            try {
+                console.log('🧪 Test chargement catégorie ID invalide:', id);
+                const response = await fetch(`${apiBase}/categories.php?id=${id}`);
+                const data = await response.json();
+                const success = !response.ok; // On s'attend à une erreur
+                const message = success ? 
+                    `✅ Validation fonctionne - Rejeté avec: ${data.message}` : 
+                    `❌ Problème: ID 'undefined' accepté`;
+                showResult(resultElement, message, success);
+                addTestResult('Validation ID Invalide', success, message);
+            } catch (error) {
+                const message = `❌ Erreur: ${error.message}`;
+                showResult(resultElement, message, false);
+                addTestResult('Validation ID Invalide', false, message);
+            }
+        }
+
+        async function testAddCategory() {
+            updateApiBase();
+            const code = document.getElementById('newCode').value;
+            const nom = document.getElementById('newName').value;
+            const description = document.getElementById('newDescription').value;
+            const resultElement = 'addResult';
+            
+            try {
+                const categorieData = {
+                    code: code,
+                    nom: nom,
+                    description: description,
+                    couleur: '#10B981',
+                    ordre_affichage: 0
+                };
+                
+                const response = await fetch(`${apiBase}/categories.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(categorieData)
+                });
+                
+                const data = await response.json();
+                const success = response.ok && data.success;
+                const message = success ? 
+                    `✅ Catégorie ajoutée: ${data.data.nom} (ID: ${data.data.id})` : 
+                    `❌ Erreur ajout: ${data.message || 'Erreur inconnue'}`;
+                showResult(resultElement, message, success);
+                addTestResult('Ajout Catégorie', success, message);
+            } catch (error) {
+                const message = `❌ Erreur: ${error.message}`;
+                showResult(resultElement, message, false);
+                addTestResult('Ajout Catégorie', false, message);
+            }
+        }
+
+        async function testEditCategory() {
+            updateApiBase();
+            const id = document.getElementById('editId').value;
+            const code = document.getElementById('editCode').value;
+            const nom = document.getElementById('editName').value;
+            const resultElement = 'editResult';
+            
+            try {
+                const categorieData = {
+                    code: code,
+                    nom: nom,
+                    couleur: '#3B82F6',
+                    ordre_affichage: 0
+                };
+                
+                const response = await fetch(`${apiBase}/categories.php?id=${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(categorieData)
+                });
+                
+                const data = await response.json();
+                const success = response.ok && data.success;
+                const message = success ? 
+                    `✅ Catégorie modifiée: ${data.data.nom} (ID: ${data.data.id})` : 
+                    `❌ Erreur modification: ${data.message || 'Erreur inconnue'}`;
+                showResult(resultElement, message, success);
+                addTestResult('Modification Catégorie', success, message);
+            } catch (error) {
+                const message = `❌ Erreur: ${error.message}`;
+                showResult(resultElement, message, false);
+                addTestResult('Modification Catégorie', false, message);
+            }
+        }
+
+        async function testInvalidId() {
+            updateApiBase();
+            const id = document.getElementById('invalidId').value;
+            const resultElement = 'invalidResult';
+            
+            try {
+                console.log('🧪 Test validation ID invalide:', id);
+                const response = await fetch(`${apiBase}/categories.php?id=${id}`);
+                const data = await response.json();
+                const success = !response.ok; // On s'attend à une erreur
+                const message = success ? 
+                    `✅ Validation fonctionne - ID '${id}' rejeté: ${data.message}` : 
+                    `❌ Problème: ID '${id}' accepté incorrectement`;
+                showResult(resultElement, message, success);
+                addTestResult('Validation ID Spécial', success, message);
+            } catch (error) {
+                const message = `❌ Erreur: ${error.message}`;
+                showResult(resultElement, message, false);
+                addTestResult('Validation ID Spécial', false, message);
+            }
+        }
+
+        // Initialisation
+        document.getElementById('apiBase').addEventListener('change', updateApiBase);
+        
+        console.log('🧪 Interface de test des corrections catégories initialisée');
+        console.log('📍 Corrections appliquées:');
+        console.log('  ✅ Validation ID côté PHP (categories.php)');
+        console.log('  ✅ Validation ID côté JavaScript (main.js)');
+        console.log('  ✅ Conversion et validation d\'entier');
+        console.log('  ✅ Gestion des cas "undefined" et "null"');
+    </script>
+</body>
+</html>

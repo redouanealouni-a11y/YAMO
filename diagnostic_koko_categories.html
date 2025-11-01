@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic KOKO - Fonctions Catégories</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+        .status.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        .status.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        .status.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .btn-success {
+            background: #28a745;
+        }
+        .btn-danger {
+            background: #dc3545;
+        }
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 13px;
+            margin: 10px 0;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .log-entry {
+            margin: 3px 0;
+            padding: 2px 0;
+        }
+        .log-success { color: #28a745; }
+        .log-error { color: #dc3545; }
+        .log-warning { color: #ffc107; }
+        .log-info { color: #17a2b8; }
+        .iframe-container {
+            border: 2px solid #dee2e6;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .iframe-container iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 Diagnostic KOKO - Fonctions Catégories</h1>
+            <p>Test et validation des corrections appliquées</p>
+        </div>
+
+        <div class="status info">
+            <strong>📋 Instructions :</strong><br>
+            1. Vérifiez que le serveur KOKO est démarré sur <code>http://localhost:8080</code><br>
+            2. Cliquez "🔍 Charger Application KOKO" pour charger l'interface réelle<br>
+            3. Utilisez la console (F12) pour tester les fonctions<br>
+            4. Exécutez les tests de catégorie
+        </div>
+
+        <!-- Chargement de l'application -->
+        <div class="test-section">
+            <h3>🚀 Application KOKO</h3>
+            <p>Charge l'application KOKO réelle pour avoir accès aux fonctions JavaScript</p>
+            <button class="btn btn-primary" onclick="loadKOKO()">🔍 Charger Application KOKO</button>
+            <button class="btn btn-warning" onclick="reloadIframe()">🔄 Recharger Iframe</button>
+            <div id="load-status" class="status info" style="display:none;"></div>
+        </div>
+
+        <!-- Tests des fonctions -->
+        <div class="test-section">
+            <h3>🧪 Tests Fonctions JavaScript</h3>
+            <button class="btn btn-success" onclick="testFunctions()">🔍 Tester Fonctions Globales</button>
+            <button class="btn btn-danger" onclick="clearLog()">🗑️ Nettoyer Logs</button>
+            <div id="functions-status" class="status info" style="display:none;"></div>
+        </div>
+
+        <!-- Iframe KOKO -->
+        <div class="iframe-container">
+            <iframe id="koko-frame" src="" style="display:none;"></iframe>
+        </div>
+
+        <!-- Logs -->
+        <div class="test-section">
+            <h3>📊 Logs de Diagnostic</h3>
+            <div id="log-container" class="log"></div>
+        </div>
+
+        <!-- Tests directs -->
+        <div class="test-section">
+            <h3>🔧 Tests API Directs</h3>
+            <button class="btn btn-success" onclick="testAPIDirect()">🧪 Test API Direct</button>
+            <div id="api-test-status" class="status info" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        let iframeLoaded = false;
+        let testResults = {};
+
+        function addLog(message, type = 'info') {
+            const logContainer = document.getElementById('log-container');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry log-${type}`;
+            logEntry.textContent = `[${timestamp}] ${message}`;
+            logContainer.appendChild(logEntry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+            
+            // Écho dans console principale
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+
+        function clearLog() {
+            document.getElementById('log-container').innerHTML = '';
+        }
+
+        function loadKOKO() {
+            const iframe = document.getElementById('koko-frame');
+            const statusDiv = document.getElementById('load-status');
+            
+            addLog('🚀 Début du chargement de l\'application KOKO...', 'info');
+            
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status info';
+            statusDiv.innerHTML = '⏳ Chargement de KOKO en cours...';
+            
+            // Essayer plusieurs URLs possibles
+            const urls = [
+                'http://localhost:8080',
+                'http://localhost:8080/',
+                './index.html'
+            ];
+            
+            let currentUrlIndex = 0;
+            
+            function tryLoadUrl() {
+                if (currentUrlIndex >= urls.length) {
+                    statusDiv.className = 'status error';
+                    statusDiv.innerHTML = '❌ Impossible de charger KOKO - Vérifiez que le serveur est démarré';
+                    addLog('❌ Échec du chargement de toutes les URLs possibles', 'error');
+                    return;
+                }
+                
+                const url = urls[currentUrlIndex];
+                addLog(`🔗 Tentative de chargement: ${url}`, 'info');
+                
+                iframe.onload = function() {
+                    iframeLoaded = true;
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = '✅ Application KOKO chargée avec succès';
+                    addLog(`✅ KOKO chargé: ${url}`, 'success');
+                    
+                    // Attendre un peu pour que le JavaScript se charge
+                    setTimeout(() => {
+                        addLog('🔍 Vérification des fonctions JavaScript...', 'info');
+                        testFunctions();
+                    }, 2000);
+                };
+                
+                iframe.onerror = function() {
+                    addLog(`❌ Erreur de chargement: ${url}`, 'error');
+                    currentUrlIndex++;
+                    tryLoadUrl();
+                };
+                
+                iframe.src = url;
+            }
+            
+            tryLoadUrl();
+            iframe.style.display = 'block';
+        }
+
+        function reloadIframe() {
+            const iframe = document.getElementById('koko-frame');
+            const statusDiv = document.getElementById('load-status');
+            
+            iframeLoaded = false;
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status info';
+            statusDiv.innerHTML = '🔄 Rechargement en cours...';
+            
+            const currentSrc = iframe.src;
+            iframe.src = '';
+            setTimeout(() => {
+                iframe.src = currentSrc;
+            }, 100);
+            
+            addLog('🔄 Rechargement de l\'iframe...', 'info');
+        }
+
+        function testFunctions() {
+            const statusDiv = document.getElementById('functions-status');
+            const tests = [
+                { name: 'window.apiCall', func: window.apiCall },
+                { name: 'window.showNotification', func: window.showNotification },
+                { name: 'window.loadCategoryData', func: window.loadCategoryData },
+                { name: 'window.openCategoryModal', func: window.openCategoryModal },
+                { name: 'window.saveCategory', func: window.saveCategory }
+            ];
+            
+            let results = [];
+            let allGood = true;
+            
+            tests.forEach(test => {
+                if (typeof test.func === 'function') {
+                    results.push(`✅ ${test.name}: DÉFINIE`);
+                    addLog(`✅ ${test.name}: Définie`, 'success');
+                } else {
+                    results.push(`❌ ${test.name}: NON DÉFINIE`);
+                    addLog(`❌ ${test.name}: Non définie`, 'error');
+                    allGood = false;
+                }
+            });
+            
+            statusDiv.style.display = 'block';
+            if (allGood) {
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = '✅ Toutes les fonctions sont disponibles';
+            } else {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = '❌ Certaines fonctions manquent - Chargez d\'abord KOKO';
+            }
+            
+            statusDiv.innerHTML += '<br><pre style="margin: 10px 0; font-size: 12px;">' + results.join('<br>') + '</pre>';
+            
+            // Test spécifique des fonctions de catégories
+            if (window.apiCall) {
+                addLog('🧪 Test apiCall sur endpoint catégories...', 'info');
+                window.apiCall('/categories.php', { method: 'GET' })
+                    .then(response => {
+                        addLog(`✅ apiCall fonctionne - Status: ${response.status}`, 'success');
+                        console.log('apiCall response:', response);
+                    })
+                    .catch(error => {
+                        addLog(`❌ apiCall erreur: ${error.message}`, 'error');
+                    });
+            }
+        }
+
+        function testAPIDirect() {
+            const statusDiv = document.getElementById('api-test-status');
+            statusDiv.style.display = 'block';
+            statusDiv.className = 'status info';
+            statusDiv.innerHTML = '🧪 Tests API en cours...';
+            
+            const tests = [
+                { name: 'GET /categories.php', url: '/categories.php', method: 'GET' },
+                { name: 'POST /categories.php', url: '/categories.php', method: 'POST', data: { code: 'TEST', nom: 'Test' } },
+                { name: 'GET /categories.php?id=1', url: '/categories.php?id=1', method: 'GET' },
+                { name: 'PUT /categories.php?id=1', url: '/categories.php?id=1', method: 'PUT', data: { code: 'TEST' } }
+            ];
+            
+            let results = [];
+            
+            tests.forEach(async (test, index) => {
+                try {
+                    const options = { method: test.method };
+                    if (test.data) {
+                        options.headers = { 'Content-Type': 'application/json' };
+                        options.body = JSON.stringify(test.data);
+                    }
+                    
+                    addLog(`🔍 Test ${test.name}...`, 'info');
+                    
+                    const response = await fetch(test.url, options);
+                    const data = await response.json().catch(() => ({ error: 'JSON invalide' }));
+                    
+                    if (response.ok) {
+                        results.push(`✅ ${test.name}: ${response.status}`);
+                        addLog(`✅ ${test.name}: ${response.status}`, 'success');
+                    } else {
+                        results.push(`❌ ${test.name}: ${response.status} - ${data.message || 'Erreur'}`);
+                        addLog(`❌ ${test.name}: ${response.status} - ${data.message || 'Erreur'}`, 'error');
+                    }
+                } catch (error) {
+                    results.push(`❌ ${test.name}: ${error.message}`);
+                    addLog(`❌ ${test.name}: ${error.message}`, 'error');
+                }
+            });
+            
+            statusDiv.innerHTML = '📊 Résultats des tests:<br><pre style="margin: 10px 0; font-size: 12px;">' + results.join('<br>') + '</pre>';
+        }
+
+        // Auto-test au chargement
+        window.addEventListener('load', function() {
+            addLog('🔧 Diagnostic KOKO initialisé', 'info');
+            addLog('📋 Chargez d\'abord l\'application KOKO, puis testez les fonctions', 'info');
+        });
+    </script>
+</body>
+</html>
